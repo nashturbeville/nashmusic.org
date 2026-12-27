@@ -1,5 +1,17 @@
 ---
 import '../styles/site.css';
+import siteSource from '../scripts/site.js?raw';
+import shortcutsSource from '../scripts/shortcuts.js?raw';
+import repertoireSource from '../scripts/repertoire.js?raw';
+// Keep the interactive site available on slow connections without a second script request.
+const client = `(async () => {
+  const shortcuts = (() => {
+    ${shortcutsSource.replace('export function shortcuts','function shortcuts')}
+    return shortcuts;
+  })();
+  ${repertoireSource.replace(/^export /gm,'')}
+  ${siteSource.replace(/^import .*$/gm,'')}
+})();`;
 import {shortcuts} from '../scripts/shortcuts.js';
 import content from '../../public/content.json';
 const path=Astro.url.pathname.replace(/\/$/,'')||'/';
@@ -41,5 +53,5 @@ const canonical='https://nashmusic.org'+(path==='/'?'/':path+'/');
 <footer><a class="footer-brand" href="/" data-nav>NASH TURBEVILLE</a><p>Singing pianist. Solo shows & live ensembles.</p><div><a href="/booking" data-nav>Let's make a night of it ↗</a><span>© <span id="year"></span> Nash Turbeville</span></div></footer>
 <dialog id="request-dialog" aria-labelledby="request-title"><button class="close" aria-label="Close request">×</button><p class="eyebrow">YOUR SONG. YOUR MOMENT.</p><h2 id="request-title">Make a request</h2><form id="request-form"><label>Song<input name="song" required maxlength="160" placeholder="Song title — artist"/></label><label>Dedication <span class="muted">(optional)</span><input name="dedication" maxlength="200" placeholder="A name, a celebration, a little context…"/></label><label>Your name <span class="muted">(optional)</span><input name="name" maxlength="60" autocomplete="given-name"/></label><button class="button primary full" type="submit">Request & tipping options →</button><p class="fine">No tip required. Choose to text your request or add a tip on the next screen.</p><p class="fine">Requests are welcome; a tip doesn’t guarantee a song or a place in the queue.</p></form><div id="payment-step" hidden></div></dialog>
 <div class="toast" role="status" id="toast"></div>
-<script src="../scripts/site.js"></script>
+<script is:inline set:html={client}></script>
 </body></html>
