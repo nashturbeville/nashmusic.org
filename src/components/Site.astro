@@ -42,7 +42,7 @@ const canonical='https://nashmusic.org'+(path==='/'?'/':path+'/');
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="/" data-nav><span class="brand-mark">N</span><span>NASH<span class="brand-small">TURBEVILLE</span></span></a><nav aria-label="Main navigation"><a href="/" data-nav>Home</a><a href="/requests" data-nav>Request a Song</a><a href="/booking" data-nav>Booking & EPK</a><a href="/calendar" data-nav>Calendar</a><a href="/contact" data-nav>Contact Me</a></nav><a class="header-cta" href="/requests" data-nav>Make it your song ↗</a></header>
+<header><a class="brand" href="/" data-nav><span class="brand-mark">N</span><span>NASH<span class="brand-small">TURBEVILLE</span></span></a><nav aria-label="Main navigation"><a href="/" data-nav>Home</a><a href="/booking" data-nav>Booking & EPK</a><a href="/calendar" data-nav>Calendar</a><a href="/contact" data-nav>Contact Me</a></nav><a class="header-cta" href="/requests" data-nav><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5 21 2v14a4 3.2 -15 1 1-2-2.8V7L10 9v9a4 3.2 -15 1 1-2-2.8Z"/></svg>Request a Song</a></header>
 <main id="main" tabindex="-1">
 {path==='/' && <Fragment set:html={shortcuts(content).quickLinks()} />}
 {path==='/contact' && <section class="section contact-page" set:html={shortcuts(content).contactLinks()} />}
