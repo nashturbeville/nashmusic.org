@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import {shortcuts} from '../scripts/shortcuts.js';
 import content from '../../public/content.json';
 const path=Astro.url.pathname.replace(/\/$/,'')||'/';
 const metadata={
@@ -30,7 +31,10 @@ const canonical='https://nashmusic.org'+(path==='/'?'/':path+'/');
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="/" data-nav><span class="brand-mark">N</span><span>NASH<span class="brand-small">TURBEVILLE</span></span></a><nav aria-label="Main navigation"><a href="/" data-nav>Home</a><a href="/requests" data-nav>Request a Song</a><a href="/booking" data-nav>Booking & EPK</a><a href="/calendar" data-nav>Calendar</a><a href="/contact" data-nav>Contact Me</a></nav><a class="header-cta" href="/requests" data-nav>Make it your song ↗</a></header>
-<main id="main" tabindex="-1"><section class="section"><p class="eyebrow">NASH TURBEVILLE / LIVE MUSIC</p><h1>{title}</h1><p class="lead">{description}</p>
+<main id="main" tabindex="-1">
+{path==='/' && <Fragment set:html={shortcuts(content).quickLinks()} />}
+{path==='/contact' && <section class="section contact-page" set:html={shortcuts(content).contactLinks()} />}
+<section class="section"><p class="eyebrow">NASH TURBEVILLE / LIVE MUSIC</p><h1>{title}</h1><p class="lead">{description}</p>
 {path==='/requests' ? <><p>Choose from {content.songs.length} songs. Tips are optional.</p><div class="actions"><a class="button primary" href={`sms:${content.phone}`}>Text a song request</a><a class="button outline" href={content.stripeUrl}>Apple Pay / Card</a><a class="button outline" href={content.venmoUrl}>Venmo</a><a class="button outline" href={content.cashAppUrl}>Cash App</a></div><details><summary>Browse the repertoire</summary><ul>{content.songs.map(song=><li>{song.title} — {song.artist} · {song.genre} · {song.decade}</li>)}</ul></details></> : <><p>{content.bio}</p><div class="actions"><a class="button primary" href={`mailto:${content.bookingEmail}`}>Email about a booking</a><a class="button outline" href="/requests/">Request a song</a></div>{path==='/contact' && <p>General: <a href={`mailto:${content.generalEmail}`}>{content.generalEmail}</a> · Teaching: <a href={`mailto:${content.teachingEmail}`}>{content.teachingEmail}</a></p>}{path==='/calendar' && <div>{content.events.length?content.events.map(event=><p>{event.start} — {event.title}</p>):<p>Dates will be posted when announced. Contact Nash to check availability.</p>}</div>}</>}
 <noscript><p>Interactive filters require JavaScript. The links above remain available.</p></noscript></section></main>
 <script id="site-content" type="application/json" set:html={JSON.stringify(content).replace(/</g,'\\u003c')}></script>
